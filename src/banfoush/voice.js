@@ -8,6 +8,7 @@
  *  - الأذن: التعرّف على الكلام بالعربي (Chrome / Edge).
  */
 import { getStatus, markBudgetOut } from "./ai.js";
+import { IN_NOON } from "../noon.js";
 
 const MARKS = /[ً-ْٰ]/g;
 export const stripTashkeel = (s) => String(s || "").replace(MARKS, "");
@@ -31,7 +32,8 @@ if (typeof window !== "undefined" && "speechSynthesis" in window) {
   });
 }
 
-export const canSpeak = () => typeof window !== "undefined" && ("speechSynthesis" in window || "Audio" in window);
+// WebView أندرويد بلا نطق ولا تعرّف على الكلام: داخل نون لا يظهر زراهما
+export const canSpeak = () => !IN_NOON && typeof window !== "undefined" && ("speechSynthesis" in window || "Audio" in window);
 
 function speakBrowser(text) {
   return new Promise((resolve) => {
@@ -178,7 +180,7 @@ export function hush() {
 
 /* ---------- الأذن ---------- */
 const Rec = typeof window !== "undefined" && (window.SpeechRecognition || window.webkitSpeechRecognition);
-export const canListen = () => !!Rec;
+export const canListen = () => !IN_NOON && !!Rec;
 
 /** يبدأ الاستماع؛ onText(نص مؤقت أو نهائي) — يُرجع دالة الإيقاف. */
 export function listen(onText, onEnd) {

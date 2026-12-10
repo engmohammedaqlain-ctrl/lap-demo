@@ -103,6 +103,21 @@
 
 .hm-settings-btn { left: 30px; top: 34px; width: 82px; height: 82px; }
 .hm-trophy-btn { left: 608px; top: 34px; width: 82px; height: 82px; }
+.hm-exit-btn {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #3aa564, #1b7340 60%, #0f4d2a);
+  border: 4px solid #fff;
+  box-shadow: 0 6px 10px rgba(15, 50, 35, 0.3);
+}
+.hm-exit-btn svg {
+  position: absolute;
+  inset: 14px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .hm-settings-btn:focus-visible,
 .hm-trophy-btn:focus-visible { border-radius: 50%; }
 

@@ -48,6 +48,10 @@ export default function CellHelpModal({ open, onClose }) {
             <li>اقلب بطاقة الدفتر بشريط الإشارة لتبدأ التحدّي: نصف لك وظيفة وتضغط أنت العضيّ الصحيح. الخطأ مجاني!</li>
           </ul>
         </div>
+
+        <p className="cl-help-note">
+          الصور من ويكيميديا كومنز برخصة CC BY-SA 3.0: «Red Onion on White» لـ Colin، و«Brian headshot» لـ Farmerbri.
+        </p>
       </div>
     </div>
   );

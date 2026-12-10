@@ -11,6 +11,7 @@
  * canvas (صفر صور نقطية)، كاشف أداء يقلّل الجسيمات، احترام reduced-motion.
  */
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { canvasDpr, onQuality } from "../mobile/quality.js";
 import {
   SCENE_W,
   SCENE_H,
@@ -1676,7 +1677,7 @@ const CellScene = forwardRef(function CellScene(
 
     // ملء اللوحة بأبعاد العنصر الفعلية (بلا سواد جانبي، بحدّة كاملة)
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = canvasDpr();
       const cw = canvas.clientWidth || SCENE_W;
       const ch = canvas.clientHeight || SCENE_H;
       canvas.width = Math.round(cw * dpr);
@@ -1687,6 +1688,7 @@ const CellScene = forwardRef(function CellScene(
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
+    const offQuality = onQuality(resize);
 
     const loop = (ts) => {
       if (propsRef.current.paused) {
@@ -1728,6 +1730,7 @@ const CellScene = forwardRef(function CellScene(
       cancelAnimationFrame(rafRef.current);
       canvas.removeEventListener("wheel", wheelHandler);
       ro.disconnect();
+      offQuality();
       CellSound.stopAmbient();
       CellSound.stopZoom();
     };

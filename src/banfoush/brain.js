@@ -180,6 +180,13 @@ export function scenario(id, c) {
   const e = EXP[c.key] || EXP[c.selected] || EXP.buoyancy;
   switch (id) {
     case "welcomeNew":
+      // نون مرّر اسم الطالب: لا يُسأل عنه
+      if (c.name)
+        return {
+          text: `أهلاً وسهلاً${nm(c.name)}! أنا بنفوش، مساعدك بالمختبر. براقبك وإنت بتجرّب، وبساعدك إذا علقت، وبفرحلك لما تنجح. يلا نختار تجربة؟`,
+          chips: [{ label: "اقترح عليّ", send: "اقترح عليّ تجربة" }],
+          mood: "happy",
+        };
       return {
         text: "أهلاً وسهلاً! أنا بنفوش، مساعدك الذكي بالمختبر. براقبك وإنت بتجرّب، وبساعدك إذا علقت، وبفرحلك لما تنجح. شو اسمك يا عالِم؟",
         chips: [{ label: "عرّفني عليك", chat: true }],

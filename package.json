@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:noon": "vite build --mode noon --outDir dist-noon",
     "preview": "vite preview",
     "banfoush:voices": "node scripts/banfoush-voices.mjs"
   },

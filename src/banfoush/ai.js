@@ -2,7 +2,10 @@
  * ai.js — الاتصال بوسيط /api/banfoush (المفتاح على الخادم فقط).
  * الرد يصل كبثّ حي (SSE) فيظهر حرفاً حرفاً كأن بنفوش يكتب الآن.
  */
-let status = null;
+import { IN_NOON } from "../noon.js";
+
+// داخل نون: ردود بنفوش المحفوظة وحدها، بلا أي طلب شبكة
+let status = IN_NOON ? { ai: false, tts: false } : null;
 let pending = null;
 
 /** حالة الخادم: { ai, tts } — كلاهما false على الاستضافة الثابتة أو عند نفاد الميزانية. */

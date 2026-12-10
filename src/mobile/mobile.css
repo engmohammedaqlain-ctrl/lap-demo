@@ -75,3 +75,9 @@
 @media (orientation: portrait) and (max-width: 560px) {
   /* لمسات أكبر لأزرار التجارب في الوضع الطولي الاحتياطي */
 }
+
+/* داخل تطبيق نون: ضبابية الخلفيات تُحسب كل إطار وهي ثقيلة على الجوال الضعيف */
+[data-noon] * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}

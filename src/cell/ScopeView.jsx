@@ -8,6 +8,7 @@
  *   - العينية: المسها لتنظر من المجهر (انتقال سلس إلى مجال الرؤية).
  */
 import { useEffect, useRef } from "react";
+import { canvasDpr } from "../mobile/quality.js";
 import { getTextures } from "../buoyancy/textures.js";
 import { OBJECTIVES } from "./layout.js";
 import { play } from "../audio/sfx.js";
@@ -240,7 +241,7 @@ export default function ScopeView({ L, type, active, light, looked, sceneRef, so
       const Lx = lv.L;
       st.time += dt;
 
-      const d = Math.min(2, window.devicePixelRatio || 1);
+      const d = canvasDpr();
       const key = `${Lx.orient}|${Math.round(Lx.dW)}x${Math.round(Lx.dH)}|${d}`;
       if (builtFor !== key) {
         dpr = d;

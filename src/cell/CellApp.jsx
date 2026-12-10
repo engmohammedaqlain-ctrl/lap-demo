@@ -260,6 +260,7 @@ export default function CellApp({ onHome }) {
         zoom={zoom}
         canDive={canDive || !!focus.focusId}
         diving={!!focus.focusId}
+        active={view === "fov"}
         sceneRef={sceneRef}
         soundEnabled={soundEnabled}
         onType={changeCellType}

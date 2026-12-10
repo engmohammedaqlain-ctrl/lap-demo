@@ -6,6 +6,7 @@
  * أو القطّارة أو صمام التصريف يشغّل التدفّق (المنطق في PhApp).
  */
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { canvasDpr, onQuality } from "../mobile/quality.js";
 import { getTextures } from "../buoyancy/textures.js";
 import { SOLUTIONS, SOLUTION_ORDER } from "./phData.js";
 import { phColorRGB, universalGradientCSS } from "./phColor.js";
@@ -1122,7 +1123,7 @@ const PhLab = forwardRef(function PhLab(props, ref) {
 
     function resize() {
       const r = wrap.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = canvasDpr();
       canvas.width = Math.round(r.width * dpr);
       canvas.height = Math.round(r.height * dpr);
       s.dpr = dpr;
@@ -1134,6 +1135,7 @@ const PhLab = forwardRef(function PhLab(props, ref) {
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(wrap);
+    const offQuality = onQuality(resize);
 
     const toDesign = (e) => {
       const r = canvas.getBoundingClientRect();
@@ -1455,6 +1457,7 @@ const PhLab = forwardRef(function PhLab(props, ref) {
       alive = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
+      offQuality();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);

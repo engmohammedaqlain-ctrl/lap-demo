@@ -459,3 +459,9 @@
   .bf-msg,
   .bf-burst i { animation: none; }
 }
+
+/* جوال بالعرض ولوحة المفاتيح مفتوحة: المساحة للرسائل وحقل الكتابة */
+@media (max-height: 260px) {
+  .bf-panel .bf-head,
+  .bf-panel .bf-chips { display: none; }
+}

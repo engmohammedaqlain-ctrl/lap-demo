@@ -8,6 +8,7 @@
  * الفيزياء في sim.js، والرسم الإجرائي في staticArt.js و room.js.
  */
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { canvasDpr, onQuality } from "../mobile/quality.js";
 import { StaticWorld } from "./sim.js";
 import { computeLayout, LENS_R, LENS_ZOOM, insideSweater, CLAMP } from "./staticData.js";
 import { makeSweaterSprite, SWEATER_SPRITE, drawBalloon, drawString, drawCharge } from "./staticArt.js";
@@ -94,7 +95,7 @@ const StaticScene = forwardRef(function StaticScene({ soundEnabled }, ref) {
 
     function build() {
       const r = wrap.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = canvasDpr();
       canvas.width = Math.round(r.width * dpr);
       canvas.height = Math.round(r.height * dpr);
       s.dpr = dpr;
@@ -122,6 +123,7 @@ const StaticScene = forwardRef(function StaticScene({ soundEnabled }, ref) {
     build();
     const ro = new ResizeObserver(build);
     ro.observe(wrap);
+    const offQuality = onQuality(build);
     if (import.meta.env.DEV) window.__st = s;
 
     /* ---------- إحداثيات ---------- */
@@ -718,6 +720,7 @@ const StaticScene = forwardRef(function StaticScene({ soundEnabled }, ref) {
       alive = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
+      offQuality();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);

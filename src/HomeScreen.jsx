@@ -21,6 +21,7 @@ import "./home.css";
 import { play, setMuted } from "./audio/sfx.js";
 import { canFullscreen, toggleFullscreen } from "./mobile/device.js";
 import { emit, set as bfSet } from "./banfoush/store.js";
+import { IN_NOON, exitLab } from "./noon.js";
 import BanfoushEyes from "./banfoush/BanfoushEyes.jsx";
 
 import logoImg from "./assets/home/logo.webp";
@@ -376,14 +377,24 @@ function TopButtons({ onSettings, onSoon }) {
       <button type="button" className="hm-btn hm-settings-btn" aria-label="الإعدادات" onClick={onSettings} {...hb}>
         <img src={btnSettings} alt="" draggable={false} />
       </button>
-      <button type="button" className="hm-btn hm-trophy-btn" aria-label="الكؤوس" onClick={() => onSoon("الكؤوس")} {...hb}>
-        <img src={btnTrophy} alt="" draggable={false} />
-      </button>
+      {IN_NOON ? (
+        <button type="button" className="hm-btn hm-trophy-btn hm-exit-btn" aria-label="رجوع لنون" onClick={exitLab}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      ) : (
+        <button type="button" className="hm-btn hm-trophy-btn" aria-label="الكؤوس" onClick={() => onSoon("الكؤوس")} {...hb}>
+          <img src={btnTrophy} alt="" draggable={false} />
+        </button>
+      )}
     </>
   );
 }
 
+// «سجل التجارب» و«إنجازاتي» غير جاهزين بعد: لا يظهران لطلاب المدارس
 function LogButton({ onSoon }) {
+  if (IN_NOON) return null;
   return (
     <button type="button" className="hm-btn hm-log-btn" onClick={() => onSoon("سجل التجارب")} {...hb}>
       <img className="hm-btn-img" src={btnLog} alt="" draggable={false} />
@@ -394,6 +405,7 @@ function LogButton({ onSoon }) {
 }
 
 function AchButton({ onSoon }) {
+  if (IN_NOON) return null;
   return (
     <button type="button" className="hm-btn hm-ach-btn" onClick={() => onSoon("إنجازاتي")} {...hb}>
       <img className="hm-btn-img" src={btnAch} alt="" draggable={false} />

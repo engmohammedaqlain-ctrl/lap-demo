@@ -4,6 +4,7 @@
  * الخصائص data-phone / data-orient على <html> هي ما تعتمد عليه mobile.css.
  */
 import { useEffect, useState } from "react";
+import { IN_NOON } from "../noon.js";
 
 const root = document.documentElement;
 
@@ -60,11 +61,12 @@ export function haptic(ms = 12) {
   }
 }
 
-export const canFullscreen = () => !!document.documentElement.requestFullscreen;
+// داخل نون الشاشة كاملة وأفقية أصلاً (LabActivity)
+export const canFullscreen = () => !IN_NOON && !!document.documentElement.requestFullscreen;
 
 /** يُستدعى من لمسة المستخدم (بطاقة التجربة): ملء الشاشة + قفل أفقي. */
 export async function enterGame({ landscape }) {
-  if (!measure().phone) return;
+  if (IN_NOON || !measure().phone) return;
   try {
     if (!document.fullscreenElement && canFullscreen()) {
       await document.documentElement.requestFullscreen({ navigationUI: "hide" });

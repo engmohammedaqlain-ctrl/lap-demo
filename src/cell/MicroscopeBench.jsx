@@ -8,6 +8,7 @@
  * المشهد العلمي نفسه (CellScene) يُعرض في مجال رؤية العدسة العينية فوق هذا الكانفس.
  */
 import { useEffect, useRef } from "react";
+import { canvasDpr, onQuality } from "../mobile/quality.js";
 import { OBJECTIVES } from "./layout.js";
 import { buildStatic, drawDynamic, SLIDE_SIZE } from "./bench.js";
 import { play } from "../audio/sfx.js";
@@ -18,10 +19,10 @@ const TAU = Math.PI * 2;
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-export default function MicroscopeBench({ L, type, zoom, canDive, diving, sceneRef, onType, onObjective, onLever, soundEnabled }) {
+export default function MicroscopeBench({ L, type, zoom, canDive, diving, active, sceneRef, onType, onObjective, onLever, soundEnabled }) {
   const canvasRef = useRef(null);
   const live = useRef({});
-  live.current = { L, type, zoom, canDive, diving, sceneRef, onType, onObjective, onLever, soundEnabled };
+  live.current = { L, type, zoom, canDive, diving, active, sceneRef, onType, onObjective, onLever, soundEnabled };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -61,7 +62,7 @@ export default function MicroscopeBench({ L, type, zoom, canDive, diving, sceneR
 
     function resize() {
       const r = canvas.parentElement.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = canvasDpr();
       canvas.width = Math.round(r.width * dpr);
       canvas.height = Math.round(r.height * dpr);
       builtFor = "";
@@ -69,6 +70,7 @@ export default function MicroscopeBench({ L, type, zoom, canDive, diving, sceneR
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(canvas.parentElement);
+    const offQuality = onQuality(resize);
 
     /* ---------- تحويل المؤشر إلى إحداثيات التصميم ---------- */
     const toDesign = (e) => {
@@ -236,7 +238,7 @@ export default function MicroscopeBench({ L, type, zoom, canDive, diving, sceneR
       if (builtFor !== key) {
         staticCanvas = buildStatic(Lx, dpr);
         builtFor = key;
-      }
+      } else if (!live.current.active) return; // مخفي خلف المجهر: رُسم مرة ويكفي
 
       // حالة الزووم → المقابض والبرج والمقياس
       const sc = sceneRef.current;
@@ -305,6 +307,7 @@ export default function MicroscopeBench({ L, type, zoom, canDive, diving, sceneR
       alive = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
+      offQuality();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);

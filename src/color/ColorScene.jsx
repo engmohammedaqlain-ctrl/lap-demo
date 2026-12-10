@@ -9,6 +9,7 @@
  * كل اللمس هنا بـ Pointer Events. لا إيموجي ولا لوحات عائمة.
  */
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { canvasDpr, onQuality } from "../mobile/quality.js";
 import { DW, DH, EYE, CORTEX, LIGHTS, FILTERS, VISION_MODES, SUBJECTS, TARGETS, calculatePerceivedColor, CLAMP } from "./colorData.js";
 import boyUrl from "./assets/boy.webp";
 import girlUrl from "./assets/girl.webp";
@@ -914,7 +915,7 @@ const ColorScene = forwardRef(function ColorScene(props, ref) {
     function resize() {
       const rect = wrap.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = canvasDpr();
       canvas.width = Math.round(rect.width * dpr);
       canvas.height = Math.round(rect.height * dpr);
       S.dpr = dpr;
@@ -928,6 +929,7 @@ const ColorScene = forwardRef(function ColorScene(props, ref) {
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(wrap);
+    const offQuality = onQuality(resize);
 
     /* ---------- تفاعل ---------- */
     const toDesign = (e) => {
@@ -1250,6 +1252,7 @@ const ColorScene = forwardRef(function ColorScene(props, ref) {
       alive = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
+      offQuality();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);

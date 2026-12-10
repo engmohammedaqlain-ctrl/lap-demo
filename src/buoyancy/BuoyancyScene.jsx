@@ -20,6 +20,7 @@ import {
 } from "./catalog.js";
 import { play, setMuted, preload } from "../audio/sfx.js";
 import { haptic } from "../mobile/device.js";
+import { canvasDpr, onQuality } from "../mobile/quality.js";
 
 const PXM = 640; // بكسل تصميم لكل متر
 const SHELF_SCALE = 0.62;
@@ -792,7 +793,7 @@ const BuoyancyScene = forwardRef(function BuoyancyScene({ mode, liquidKey, custo
 
     function resize() {
       const r = wrap.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = canvasDpr();
       canvas.width = Math.round(r.width * dpr);
       canvas.height = Math.round(r.height * dpr);
       s.dpr = dpr;
@@ -804,6 +805,7 @@ const BuoyancyScene = forwardRef(function BuoyancyScene({ mode, liquidKey, custo
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(wrap);
+    const offQuality = onQuality(resize);
 
     // بدء تعريفي
     resetScene();
@@ -1063,6 +1065,7 @@ const BuoyancyScene = forwardRef(function BuoyancyScene({ mode, liquidKey, custo
       alive = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
+      offQuality();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);

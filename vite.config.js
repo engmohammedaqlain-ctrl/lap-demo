@@ -3,7 +3,17 @@ import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import banfoushApi from "./server/banfoushApi.js";
 
-export default defineConfig(({ mode }) => ({
+/*
+ * بناء نون (npm run build:noon): الملفات تُفتح من داخل تطبيق نون، فالمسارات نسبية،
+ * وبلا PWA (لا service worker) وبلا وسيط بنفوش (لا شبكة). انظر src/noon.js.
+ */
+const noonConfig = {
+  base: "./",
+  plugins: [react()],
+  build: { target: "chrome80" },
+};
+
+export default defineConfig(({ mode }) => mode === "noon" ? noonConfig : ({
   server: { host: true, port: 5173 },
   preview: { host: true, port: 4173 },
   plugins: [

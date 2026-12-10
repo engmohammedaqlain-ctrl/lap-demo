@@ -4,11 +4,15 @@
  * وتفضيل الصوت في localStorage (إن توفّر).
  */
 import { useSyncExternalStore } from "react";
+import { studentKey, studentName } from "../noon.js";
+
+// داخل نون لكل طالب ذاكرته: الإخوة على الجوال نفسه لا يختلطون
+const KEY = (k) => (studentKey ? `${studentKey}:${k}` : k);
 
 const LS = {
   get(k, d) {
     try {
-      const v = localStorage.getItem(k);
+      const v = localStorage.getItem(KEY(k));
       return v == null ? d : JSON.parse(v);
     } catch {
       return d;
@@ -16,14 +20,14 @@ const LS = {
   },
   set(k, v) {
     try {
-      localStorage.setItem(k, JSON.stringify(v));
+      localStorage.setItem(KEY(k), JSON.stringify(v));
     } catch {
       /* وضع خاص أو تخزين محظور */
     }
   },
   del(k) {
     try {
-      localStorage.removeItem(k);
+      localStorage.removeItem(KEY(k));
     } catch {
       /* ignore */
     }
@@ -38,7 +42,7 @@ let state = {
   mood: "idle", // idle | talk | think | happy | wow | sleepy
   talk: 0, // يزيد مع كل جملة جديدة (هزّة كلام)
   burst: 0, // يزيد عند الاحتفال (قصاصات ملوّنة)
-  name: LS.get("bf_name", ""),
+  name: LS.get("bf_name", "") || studentName,
   visited: LS.get("bf_visited", []),
   voice: LS.get("bf_voice", false),
   seen: LS.get("bf_seen", false),

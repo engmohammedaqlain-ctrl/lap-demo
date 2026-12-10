@@ -16,6 +16,7 @@ const CellApp = lazy(() => import("./cell/CellApp.jsx"));
 import { RotatePrompt } from "./mobile/GameChrome.jsx";
 import BanfoushLayer from "./banfoush/BanfoushLayer.jsx";
 import { enterGame, leaveGame, useDevice, useWakeLock } from "./mobile/device.js";
+import { watchQuality } from "./mobile/quality.js";
 const ROUTES = new Set(["buoyancy", "ph", "static", "color", "cell"]);
 // تجارب مركّبة بالعرض: على الجوال الطولي نطلب تدوير الجهاز
 const LANDSCAPE_ONLY = new Set(["buoyancy", "ph", "static", "color", "cell"]);
@@ -32,6 +33,7 @@ export default function App() {
   const [booting, setBooting] = useState(true);
   const [pending, setPending] = useState(null); // تجربة قيد التحميل
   useWakeLock(view !== "home");
+  useEffect(() => (view === "home" ? undefined : watchQuality()), [view]);
 
   useEffect(() => {
     const onHashChange = () => setView(viewFromHash());
